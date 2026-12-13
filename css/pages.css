@@ -1,0 +1,85 @@
+/* ---------- pages.css: блоки конкретних сторінок ---------- */
+
+/* головна: hero */
+.hero { padding-block: clamp(40px, 6vw, 88px); }
+.hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero__title { margin-bottom: 24px; }
+.hero__lead { font-size: 1.15rem; color: #3E3833; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0; }
+.hero__facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; padding: 0; list-style: none; color: var(--c-muted); }
+.hero__facts li + li { margin-top: 0; }
+.hero__facts strong { display: block; font-family: var(--font-head); font-size: 1.8rem; color: var(--c-brand); line-height: 1.2; }
+.hero__media img {
+  width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 60% center;
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 120px;
+}
+.hero__content > * { animation: rise .7s var(--ease) both; }
+.hero__content > :nth-child(2) { animation-delay: .06s; }
+.hero__content > :nth-child(3) { animation-delay: .12s; }
+.hero__content > :nth-child(4) { animation-delay: .18s; }
+.hero__content > :nth-child(5) { animation-delay: .24s; }
+.hero__media { animation: rise .9s .1s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* головна: кроки */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps__item { counter-increment: step; margin: 0; padding-top: 20px; border-top: 2px solid var(--c-brand); }
+.steps__item + .steps__item { margin-top: 0; }
+.steps__item::before {
+  content: "0" counter(step); display: block; margin-bottom: 12px;
+  font-family: var(--font-head); font-size: 2.4rem; font-weight: 700; color: var(--c-cta); line-height: 1;
+}
+.steps__item p { margin: 0; color: #4A433E; }
+
+/* головна: історія */
+.story { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.story__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-l); }
+.story__quote { font-family: var(--font-accent); font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.25; color: var(--c-brand); }
+.story__author { font-weight: 700; color: var(--c-cta); }
+
+/* головна: заклик */
+.cta { text-align: center; }
+.cta__title { color: #fff; max-width: 22ch; margin-inline: auto; }
+.cta__text { margin: 0 auto 28px; color: #CFE0DB; font-size: 1.1rem; }
+
+/* заголовки внутрішніх сторінок */
+.page-head { padding-block: clamp(40px, 6vw, 80px) clamp(16px, 3vw, 32px); }
+.page-head--split { padding-bottom: clamp(40px, 6vw, 80px); }
+.page-head__title { max-width: 18ch; }
+.page-head__lead { font-size: 1.12rem; color: #3E3833; }
+.page-head__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.page-head__grid .btn { margin-top: 12px; }
+.page-head__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); }
+.page-head__img--tall { aspect-ratio: 4 / 5; max-height: 560px; }
+
+/* каталог: фільтри */
+.filters {
+  display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 16px; align-items: end;
+  padding: 20px; border-radius: var(--radius-m); background: var(--c-surface); box-shadow: var(--shadow);
+}
+.filters__count { margin: 20px 0; font-weight: 600; color: var(--c-muted); }
+.pets-grid--catalog { grid-template-columns: repeat(4, 1fr); }
+
+/* картка тварини */
+.pet-profile { padding-block: 24px var(--section-y); }
+.pet-profile__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pet-profile__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-l); }
+.pet-profile__name { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 12px; }
+.pet-profile__lead { font-size: 1.12rem; }
+.subhead { margin-top: 32px; }
+
+/* блоки з формою */
+.form-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+/* про нас */
+.partner-list { padding: 0; list-style: none; }
+.partner-list li { padding: 14px 0; border-bottom: 1px solid var(--c-line); }
+.partner-list li + li { margin-top: 0; }
+.partner-list strong { color: var(--c-brand); }
+
+/* контакти */
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.contact-list { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; margin: 0 0 32px; }
+.contact-list dt { font-weight: 700; color: var(--c-muted); }
+.contact-list dd { margin: 0; font-weight: 600; }
+.contacts__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-l); }
