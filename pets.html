@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тварини, що шукають дім — Домівка</title>
-  <meta name="description" content="Каталог котів і собак із притулків: фільтр за видом, містом і віком, картки з характером і станом здоров’я.">
+  <meta name="description" content="Каталог котів і собак із притулків: картки з віком, характером і станом здоров’я.">
   <meta name="theme-color" content="#1F4E4A">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,41 +53,8 @@
 
     <section class="section section--tight" aria-label="Каталог тварин">
       <div class="container">
-        <form class="filters" id="filters" action="pets.html" method="get">
-          <div class="field">
-            <label class="field__label" for="filter-kind">Вид</label>
-            <select class="field__control" id="filter-kind" name="kind">
-              <option value="all">Усі</option>
-              <option value="cat">Коти</option>
-              <option value="dog">Собаки</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field__label" for="filter-city">Місто</label>
-            <select class="field__control" id="filter-city" name="city">
-              <option value="all">Усі міста</option>
-              <option>Київ</option>
-              <option>Львів</option>
-              <option>Одеса</option>
-              <option>Дніпро</option>
-              <option>Харків</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field__label" for="filter-age">Вік</label>
-            <select class="field__control" id="filter-age" name="age">
-              <option value="all">Будь-який</option>
-              <option value="young">До 1 року</option>
-              <option value="adult">1–4 роки</option>
-              <option value="senior">5 років і старші</option>
-            </select>
-          </div>
-          <button class="btn btn--primary filters__submit" type="submit">Показати</button>
-        </form>
-        <p class="filters__count" id="pets-count" aria-live="polite">Знайдено тварин: 12</p>
-
-        <div class="pets-grid pets-grid--catalog" id="pets-grid">
-          <article class="pet-card" data-kind="dog" data-city="Київ" data-age="senior">
+        <div class="pets-grid pets-grid--catalog">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="800" loading="lazy">
@@ -99,7 +66,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Київ" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-masia.jpg" alt="Біло-руда кішка Мася дивиться в камеру" width="640" height="800" loading="lazy">
@@ -111,7 +78,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="dog" data-city="Одеса" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-korzhyk.jpg" alt="Руде-білий коргі Коржик на зеленій траві" width="640" height="800" loading="lazy">
@@ -123,7 +90,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Дніпро" data-age="young">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-sriblo.jpg" alt="Сріблясте смугасте кошеня Срібло позіхає на підлозі" width="640" height="800" loading="lazy">
@@ -135,7 +102,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="dog" data-city="Київ" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-bonia.jpg" alt="Чорний мопс Боня в джинсовій курточці" width="640" height="800" loading="lazy">
@@ -147,7 +114,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Київ" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-latka.jpg" alt="Трикольорова кішка Латка сидить на сірому пледі" width="640" height="800" loading="lazy">
@@ -159,7 +126,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="dog" data-city="Львів" data-age="young">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-tosia.jpg" alt="Маленька пухнаста собачка Тося на зеленому тлі" width="640" height="800" loading="lazy">
@@ -171,7 +138,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Харків" data-age="senior">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-dym.jpg" alt="Сірий кіт Дим з жовтими очима" width="640" height="800" loading="lazy">
@@ -183,7 +150,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="dog" data-city="Дніпро" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-bila.jpg" alt="Світла собака Біла сидить у парку" width="640" height="800" loading="lazy">
@@ -195,7 +162,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Львів" data-age="adult">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-kava.jpg" alt="Руда кішка Кава із зеленими очима на траві" width="640" height="800" loading="lazy">
@@ -207,7 +174,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="dog" data-city="Харків" data-age="senior">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/dog-dzhek.jpg" alt="Коричнево-білий пес Джек у блакитному нашийнику" width="640" height="800" loading="lazy">
@@ -219,7 +186,7 @@
               </div>
             </a>
           </article>
-          <article class="pet-card" data-kind="cat" data-city="Одеса" data-age="young">
+          <article class="pet-card">
             <a class="pet-card__link" href="pet.html">
               <div class="pet-card__media">
                 <img src="images/cat-ruzhyk.jpg" alt="Біло-рудий кіт Рижик сидить на столі" width="640" height="800" loading="lazy">

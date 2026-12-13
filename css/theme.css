@@ -36,19 +36,3 @@ body.dark-theme .form__result--success { background: #22392A; color: #BFE3BD; }
   font-size: .9rem; color: var(--c-muted);
   max-width: calc(var(--container) + var(--gutter) * 2);
 }
-
-/* спливаюче повідомлення про розмір шрифту */
-.toast {
-  position: fixed; left: 50%; bottom: 24px; z-index: 60;
-  padding: .7rem 1.2rem; border-radius: 999px;
-  background: var(--c-text); color: var(--c-bg); font-weight: 700;
-  opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
-  transition: opacity .2s var(--ease), transform .2s var(--ease);
-}
-.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-
-/* помилки груп (радіо/чекбокс) */
-.field--group.field--error .field__label,
-.choice--error { color: var(--c-error); }
-.form__result--error { padding: 12px 16px; border-radius: var(--radius-s); background: #FBE4DF; color: #8A2A1A; }
-body.dark-theme .form__result--error { background: #3A2320; color: #F2B8AD; }

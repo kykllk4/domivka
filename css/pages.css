@@ -52,12 +52,7 @@
 .page-head__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); }
 .page-head__img--tall { aspect-ratio: 4 / 5; max-height: 560px; }
 
-/* каталог: фільтри */
-.filters {
-  display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 16px; align-items: end;
-  padding: 20px; border-radius: var(--radius-m); background: var(--c-surface); box-shadow: var(--shadow);
-}
-.filters__count { margin: 20px 0; font-weight: 600; color: var(--c-muted); }
+/* каталог */
 .pets-grid--catalog { grid-template-columns: repeat(4, 1fr); }
 
 /* картка тварини */
