@@ -32,7 +32,13 @@ domivka/
 ├── about.html
 ├── contacts.html
 ├── css/
-│   └── style.css
+│   ├── style.css    # головний файл, @import модулів
+│   ├── base.css
+│   ├── layout.css
+│   ├── components.css
+│   ├── pages.css
+│   ├── responsive.css
+│   └── theme.css
 ├── js/
 │   └── main.js
 ├── images/          # логотип, favicon, оптимізовані фото тварин (JPEG, 640–1400 px)
@@ -70,6 +76,7 @@ python -m http.server 8000
 | `components.css` | кнопки, картки тварин, теги, таблиці, форми, стани помилок, FAQ-акордеон |
 | `pages.css` | блоки окремих сторінок: hero, кроки, історія, каталог, профіль тварини, контакти |
 | `responsive.css` | медіазапити для ноутбуків (≤1100px), планшетів (≤900px), смартфонів (≤600px, ≤380px) |
+| `theme.css` | темна тема та елементи, які створює JavaScript (додано в ЛР4) |
 
 Застосовані технології:
 
@@ -79,4 +86,25 @@ python -m http.server 8000
 - **Медіазапити `@media`** — 4 контрольні точки; на планшеті та смартфоні меню перетворюється на бургер.
 - **HTML5-валідація + CSS** — `required`, `minlength`, `type="email"`, `pattern` та псевдокласи `:user-invalid` / `:user-valid` для підсвітки полів.
 - **Мікроанімації** — підйом картки на 2px і збільшення фото при наведенні, натискання кнопок, плавна поява hero; вимикаються при `prefers-reduced-motion`.
-- **Кросбраузерність** — перевірено в Chrome, Edge і Firefox; для Safari додано префікс `-webkit-backdrop-filter`.
+- **Кросбраузерність** — перевірено в Google Chrome і Microsoft Edge на ПК та в режимі емуляції пристроїв; для Safari додано префікс `-webkit-backdrop-filter`, використані властивості підтримуються Firefox і Safari останніх версій.
+
+## JavaScript (ЛР4)
+
+Уся логіка — у файлі `js/main.js`, який підключено на всіх сторінках (`<script src="./js/main.js"></script>`).
+
+| Функція | Що робить | Технології |
+|---|---|---|
+| `initMenu()` | відкриває та закриває бургер-меню, `aria-expanded`, закриття клавішею Esc | DOM, Events |
+| `initTheme()` | кнопка «Змінити тему» перемикає клас `dark-theme` на `<body>`, вибір зберігається | Events, classList, LocalStorage |
+| `highlightUrgent()` | знаходить усі `.tag--urgent` і змінює їм фон і колір, виділяє картки тварин | querySelectorAll, style |
+| `appendVisitNote()` | створює `<p>` і додає його в кінець `<main>` (вітання та час попереднього візиту) | createElement, append, LocalStorage |
+| `showCurrentDate()` | показує поточну дату у футері | Date, toLocaleDateString |
+| `initShowMore()` | кнопка «Показати більше» розкриває прихований текст (акордеон) | Events, hidden, aria-expanded |
+| `initNavHover()` | підсвічує пункт меню при наведенні миші через клас `is-hovered` | mouseenter / mouseleave |
+| `initFontSizeKeys()` | клавіші ↑ / ↓ збільшують і зменшують шрифт сторінки (12–24px), показують підказку | keydown, LocalStorage |
+| `initForms()` | `preventDefault()`, зчитування всіх полів через `FormData`, вивід у консоль, власна валідація, повідомлення «Форма успішно надіслана!» | Events, FormData, RegExp, Validation |
+| `initPetFilters()` | фільтр каталогу тварин за видом, містом і віком без перезавантаження | dataset, change / submit |
+
+Правила валідації форм: ім’я — щонайменше 3 символи; email — містить `@` і домен; телефон — щонайменше 10 цифр;
+повідомлення — щонайменше 10 символів; місто — обране зі списку. Поле з помилкою підсвічується червоним, а текст
+помилки з’являється під ним. Після успішної перевірки форма очищається, а ім’я користувача зберігається в `localStorage`.

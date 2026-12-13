@@ -1,0 +1,54 @@
+/* ---------- theme.css: темна тема та елементи, які створює JavaScript (ЛР4) ---------- */
+
+/* темна тема: клас dark-theme на <body> перемикає кнопка «Змінити тему» */
+body { transition: background-color .3s var(--ease), color .3s var(--ease); }
+
+body.dark-theme {
+  --c-brand: #8FD3C5;
+  --c-brand-dark: #0E1A19;
+  --c-text: #EFE8DE;
+  --c-muted: #A9A097;
+  --c-bg: #121C1B;
+  --c-sand: #1A2826;
+  --c-surface: #1F2E2C;
+  --c-link: #8FD3C5;
+  --c-line: #2E403D;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 16px 36px rgba(0, 0, 0, .35);
+}
+body.dark-theme .site-header::before { background: rgba(18, 28, 27, .88); }
+body.dark-theme .logo__img { filter: brightness(0) invert(1) sepia(.2); }
+body.dark-theme .hero__lead,
+body.dark-theme .page-head__lead,
+body.dark-theme .steps__item p { color: #CFC6BB; }
+body.dark-theme .section--brand { background: #18403C; }
+body.dark-theme .tag { background: #26413D; color: #BFE6DD; }
+body.dark-theme .field__control { background: #172423; border-color: #36504C; }
+body.dark-theme .table tbody tr:hover { background: #243634; }
+body.dark-theme .table thead th { background: #18403C; }
+body.dark-theme .burger { background: #2E5B56; }
+body.dark-theme .nav__link.is-hovered { background: var(--c-cta); }
+body.dark-theme .form__result--success { background: #22392A; color: #BFE3BD; }
+
+/* абзац, який JS додає в кінець <main> */
+.visit-note {
+  margin-block: 0; padding-block: 20px;
+  font-size: .9rem; color: var(--c-muted);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+}
+
+/* спливаюче повідомлення про розмір шрифту */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60;
+  padding: .7rem 1.2rem; border-radius: 999px;
+  background: var(--c-text); color: var(--c-bg); font-weight: 700;
+  opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* помилки груп (радіо/чекбокс) */
+.field--group.field--error .field__label,
+.choice--error { color: var(--c-error); }
+.form__result--error { padding: 12px 16px; border-radius: var(--radius-s); background: #FBE4DF; color: #8A2A1A; }
+body.dark-theme .form__result--error { background: #3A2320; color: #F2B8AD; }

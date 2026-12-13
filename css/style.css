@@ -7,3 +7,4 @@
 @import url("components.css");  /* кнопки, картки, теги, форми, акордеон */
 @import url("pages.css");       /* блоки окремих сторінок */
 @import url("responsive.css");  /* медіазапити: планшет і смартфон */
+@import url("theme.css");       /* темна тема та елементи JS (ЛР4) */
