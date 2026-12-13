@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про нас — Домівка</title>
+  <meta name="description" content="Місія Домівки, притулки-партнери та правила відповідальної адопції.">
+  <meta name="theme-color" content="#1F4E4A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-about">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Домівка — на головну">
+        <img class="logo__img" src="images/logo.svg" alt="Логотип Домівка" width="160" height="48">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="pets.html">Тварини</a></li>
+          <li class="nav__item"><a class="nav__link" href="help.html">Як допомогти</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html" aria-current="page">Про нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Змінити тему">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__text">Змінити тему</span>
+        </button>
+        <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
+        <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="page-head page-head--split" aria-labelledby="about-title">
+      <div class="container page-head__grid">
+        <div>
+          <h1 class="page-head__title" id="about-title">Ми хочемо, щоб у кожної тварини була домівка</h1>
+          <p class="page-head__lead">Домівка з’явилася, коли волонтери втомилися шукати господарів через десятки чатів і сторінок. Ми зібрали тварин, притулки й людей, які хочуть допомогти, в одному місці.</p>
+        </div>
+        <img class="page-head__img page-head__img--tall" src="images/about-kiss.jpg" alt="Жінка цілує золотистого ретривера на лісовій стежці" width="1000" height="1250">
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="values-title">
+      <div class="container">
+        <h2 class="section__title" id="values-title">У що ми віримо</h2>
+        <div class="ways">
+          <article class="way">
+            <h3 class="way__title">Адопція замість купівлі</h3>
+            <p>На сайті немає продажу тварин і заводчиків. Тільки притулки й перевірені волонтери.</p>
+          </article>
+          <article class="way">
+            <h3 class="way__title">Чесні картки</h3>
+            <p>Пишемо про характер і здоров’я як є, навіть якщо тварина потребує особливого догляду.</p>
+          </article>
+          <article class="way">
+            <h3 class="way__title">Супровід після адопції</h3>
+            <p>Куратор лишається на зв’язку, допомагає з адаптацією і порадами щодо догляду.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="partners-title">
+      <div class="container split">
+        <div>
+          <h2 class="section__title" id="partners-title">Притулки-партнери</h2>
+          <ul class="partner-list">
+            <li><strong>«Сіріус»</strong>, Київська область: понад 3000 собак і котів</li>
+            <li><strong>«Хатинка»</strong>, Львів: коти та кошенята</li>
+            <li><strong>«Друзі»</strong>, Одеса: собаки після евакуації</li>
+            <li><strong>«Лапа допомоги»</strong>, Дніпро: перетримки й лікування</li>
+            <li><strong>«Тепло»</strong>, Харків: тварини з прифронтових територій</li>
+          </ul>
+        </div>
+        <img class="split__img" src="images/shelter.jpg" alt="Двоє собак у вольєрі притулку чекають на господарів" width="1000" height="667" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="rules-title">
+      <div class="container narrow">
+        <h2 class="section__title" id="rules-title">Правила відповідальної адопції</h2>
+        <ol class="number-list number-list--big">
+          <li>Тварина живе 10–15 років. Подумайте, чи готові ви до цього терміну.</li>
+          <li>Погодьте рішення з усіма членами родини та орендодавцем.</li>
+          <li>Заплануйте витрати на корм, ветеринара та щеплення.</li>
+          <li>Дайте тварині час на адаптацію: зазвичай це від двох тижнів до трьох місяців.</li>
+          <li>Не передавайте тварину іншим людям без погодження з притулком.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">Домівка</p>
+        <p class="site-footer__slogan">знайди свого друга</p>
+        <p>Платформа для адопції котів і собак із притулків України. Ми не продаємо тварин: кожна з них має куратора, щеплення та історію.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Розділи</h2>
+        <ul class="site-footer__list">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="pets.html">Тварини</a></li>
+            <li><a href="help.html">Як допомогти</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:hello@domivka.example">hello@domivka.example</a></li>
+          <li>Київ, вул. Січових Стрільців</li>
+          <li>Пн–Пт, 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Домівка. Навчальний проєкт. Фото тварин: Unsplash.</p>
+      <p>Сьогодні: <time id="current-date" datetime="2026-12-13">13.12.2026</time></p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

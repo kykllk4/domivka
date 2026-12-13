@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Домівка — знайди свого друга у притулку</title>
+  <meta name="description" content="Домівка — каталог котів і собак із притулків України. Оберіть тварину, заповніть анкету на усиновлення та познайомтеся з другом.">
+  <meta name="theme-color" content="#1F4E4A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-index">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Домівка — на головну">
+        <img class="logo__img" src="images/logo.svg" alt="Логотип Домівка" width="160" height="48">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html" aria-current="page">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="pets.html">Тварини</a></li>
+          <li class="nav__item"><a class="nav__link" href="help.html">Як допомогти</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html">Про нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Змінити тему">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__text">Змінити тему</span>
+        </button>
+        <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
+        <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Адопція котів і собак із притулків</p>
+          <h1 class="hero__title" id="hero-title">Кіт чи пес із притулку вже чекає на <span class="accent-script">ваш дім</span></h1>
+          <p class="hero__lead">Домівка збирає тварин із притулків і від волонтерів в одному каталозі. Кожна картка показує вік, здоров’я, щеплення й характер, а анкета на усиновлення одразу потрапляє до куратора.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="pets.html">Переглянути тварин</a>
+            <a class="btn btn--ghost" href="help.html">Як допомогти</a>
+          </div>
+          <ul class="hero__facts">
+            <li><strong>12</strong> тварин зараз у каталозі</li>
+            <li><strong>5</strong> міст: Київ, Львів, Одеса, Дніпро, Харків</li>
+          </ul>
+        </div>
+        <div class="hero__media">
+          <img src="images/hero.jpg" alt="Дівчина обіймає чорного пса на прогулянці" width="1400" height="1000">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="looking-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="looking-title">Шукають дім</h2>
+          <a class="link-arrow" href="pets.html">Усі тварини</a>
+        </div>
+        <div class="pets-grid">
+          <article class="pet-card" data-kind="dog" data-city="Київ" data-age="senior">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h3 class="pet-card__name">Річі</h3>
+                <p class="pet-card__meta">Собака · хлопчик · 5 років · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">стерилізований</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Київ" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-masia.jpg" alt="Біло-руда кішка Мася дивиться в камеру" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h3 class="pet-card__name">Мася</h3>
+                <p class="pet-card__meta">Кіт · дівчинка · 2 роки · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплена</li><li class="tag">стерилізована</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Одеса" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-korzhyk.jpg" alt="Руде-білий коргі Коржик на зеленій траві" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h3 class="pet-card__name">Коржик</h3>
+                <p class="pet-card__meta">Собака · хлопчик · 4 роки · Одеса</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">любить дітей</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Дніпро" data-age="young">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-sriblo.jpg" alt="Сріблясте смугасте кошеня Срібло позіхає на підлозі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h3 class="pet-card__name">Срібло</h3>
+                <p class="pet-card__meta">Кіт · хлопчик · 3 місяці · Дніпро</p>
+                <ul class="pet-card__tags"><li class="tag tag--urgent">терміново</li><li class="tag">щеплений</li></ul>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="steps-title">
+      <div class="container">
+        <h2 class="section__title" id="steps-title">Як забрати тварину додому</h2>
+        <ol class="steps">
+          <li class="steps__item">
+            <h3 class="steps__title">Оберіть друга</h3>
+            <p>Відфільтруйте каталог за містом, видом і віком. У картці є фото, характер і стан здоров’я.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Заповніть анкету</h3>
+            <p>Коротка анкета на п’ять хвилин: де ви живете, чи є інші тварини, чому хочете взяти саме цю.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Познайомтеся наживо</h3>
+            <p>Куратор телефонує протягом двох днів і домовляється про зустріч у притулку чи на перетримці.</p>
+          </li>
+          <li class="steps__item">
+            <h3 class="steps__title">Заберіть додому</h3>
+            <p>Підписуєте договір відповідального утримання, а куратор на зв’язку перші місяці після переїзду.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stories-title">
+      <div class="container story">
+        <div class="story__media">
+          <img src="images/dogs-flowers.jpg" alt="Коргі та білий пухнастий пес сидять на тлі соняшників" width="1000" height="1500" loading="lazy">
+        </div>
+        <div class="story__content">
+          <h2 class="section__title" id="stories-title">Знайшли дім: Персик і Хмаринка</h2>
+          <p class="story__quote">«Ми прийшли по одного, а забрали обох. Тепер не уявляємо ранку без двох мокрих носів».</p>
+          <p class="story__author">Олена, Київ</p>
+          <p>Персик і Хмаринка прожили в притулку майже рік. Вони виросли разом, і куратор просив не розлучати їх, тому охочих було мало.</p>
+          <div class="more" id="story-more" hidden>
+            <p>Олена побачила їхню спільну картку в Домівці, заповнила анкету ввечері, а вже в суботу приїхала знайомитися. Перші тижні собаки ховалися під ліжком, тепер вони зустрічають гостей біля дверей і щодня гуляють у парку біля дому.</p>
+            <p>Куратор ще три місяці телефонував Олені, допоміг підібрати корм і порадив кінолога. Так виглядає адопція, якою ми пишаємося.</p>
+          </div>
+          <button class="btn btn--text show-more" type="button" aria-expanded="false" aria-controls="story-more" data-more-label="Згорнути">Показати більше</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--brand" aria-labelledby="cta-title">
+      <div class="container cta">
+        <h2 class="cta__title" id="cta-title">Не можете взяти тварину? Допоможіть інакше</h2>
+        <p class="cta__text">Станьте волонтером, візьміть тварину на перетримку або передайте корм до притулку.</p>
+        <a class="btn btn--primary" href="help.html">Обрати спосіб допомоги</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">Домівка</p>
+        <p class="site-footer__slogan">знайди свого друга</p>
+        <p>Платформа для адопції котів і собак із притулків України. Ми не продаємо тварин: кожна з них має куратора, щеплення та історію.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Розділи</h2>
+        <ul class="site-footer__list">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="pets.html">Тварини</a></li>
+            <li><a href="help.html">Як допомогти</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:hello@domivka.example">hello@domivka.example</a></li>
+          <li>Київ, вул. Січових Стрільців</li>
+          <li>Пн–Пт, 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Домівка. Навчальний проєкт. Фото тварин: Unsplash.</p>
+      <p>Сьогодні: <time id="current-date" datetime="2026-12-13">13.12.2026</time></p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

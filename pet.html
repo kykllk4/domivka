@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Річі, золотистий ретривер, 5 років — Домівка</title>
+  <meta name="description" content="Річі — спокійний золотистий ретривер із Києва, щеплений і стерилізований. Анкета на усиновлення.">
+  <meta name="theme-color" content="#1F4E4A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-pet">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Домівка — на головну">
+        <img class="logo__img" src="images/logo.svg" alt="Логотип Домівка" width="160" height="48">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="pets.html">Тварини</a></li>
+          <li class="nav__item"><a class="nav__link" href="help.html">Як допомогти</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html">Про нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Змінити тему">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__text">Змінити тему</span>
+        </button>
+        <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
+        <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+        <ol class="breadcrumbs__list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="pets.html">Тварини</a></li>
+          <li aria-current="page">Річі</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pet-profile" aria-labelledby="pet-title">
+      <div class="container pet-profile__grid">
+        <div class="pet-profile__media">
+          <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="848">
+        </div>
+        <div class="pet-profile__info">
+          <p class="eyebrow">Собака · Київ · притулок «Сіріус»</p>
+          <h1 class="pet-profile__name" id="pet-title">Річі</h1>
+          <p class="pet-profile__lead">Спокійний і ласкавий ретривер, який обожнює довгі прогулянки й дітей. Шукає родину, де його будуть брати з собою на природу.</p>
+          <table class="facts">
+            <caption class="visually-hidden">Основні дані про Річі</caption>
+            <tbody>
+              <tr><th scope="row">Вік</th><td>5 років</td></tr>
+              <tr><th scope="row">Стать</th><td>Хлопчик</td></tr>
+              <tr><th scope="row">Розмір</th><td>Великий, 32 кг</td></tr>
+              <tr><th scope="row">Щеплення</th><td>Комплексне + сказ, 2026</td></tr>
+              <tr><th scope="row">Стерилізація</th><td>Так</td></tr>
+              <tr><th scope="row">Діти</th><td>Чудово ладнає</td></tr>
+              <tr><th scope="row">Інші тварини</th><td>Спокійний з собаками, котів ігнорує</td></tr>
+            </tbody>
+          </table>
+          <a class="btn btn--primary" href="#adopt">Заповнити анкету</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="pet-story-title">
+      <div class="container narrow">
+        <h2 class="section__title" id="pet-story-title">Історія Річі</h2>
+        <p>Річі потрапив до притулку навесні 2025 року: його знайшли волонтери біля траси під Києвом, худого й наляканого. За кілька місяців він набрав вагу, пройшов лікування й тепер вітає кожного відвідувача хвостом.</p>
+        <div class="more" id="pet-more" hidden>
+          <p>Річі знає команди «сидіти», «лежати», «поруч» і добре ходить на повідку. Він не гавкає вдома і спокійно лишається сам на кілька годин. Найбільше любить плавати й гратися з м’ячем.</p>
+          <p>Куратор Ірина розповість про його звички під час знайомства та допоможе з адаптацією в перші тижні.</p>
+        </div>
+        <button class="btn btn--text show-more" type="button" aria-expanded="false" aria-controls="pet-more" data-more-label="Згорнути">Показати більше</button>
+        <h3 class="subhead">Що потрібно Річі</h3>
+        <ul class="check-list">
+          <li>Будинок із двором або квартира поруч із парком</li>
+          <li>Дві прогулянки на день, щонайменше по годині</li>
+          <li>Родина, готова до великої та трохи линючої собаки</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="adopt" aria-labelledby="adopt-title">
+      <div class="container form-layout">
+        <div class="form-layout__intro">
+          <h2 class="section__title" id="adopt-title">Анкета на усиновлення</h2>
+          <p>Анкету прочитає куратор Річі й зателефонує протягом двох робочих днів. Заповнення ні до чого не зобов’язує.</p>
+        </div>
+        <form class="form" id="adoption-form" action="#" method="post" data-validate>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="adopt-name">Ім’я та прізвище</label>
+              <input class="field__control" id="adopt-name" name="name" type="text" autocomplete="name" required minlength="3">
+              <p class="field__error" id="adopt-name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="adopt-phone">Телефон</label>
+              <input class="field__control" id="adopt-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required pattern="[+0-9 ()-]{10,}">
+              <p class="field__error" id="adopt-phone-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="adopt-email">Email</label>
+              <input class="field__control" id="adopt-email" name="email" type="email" autocomplete="email" required>
+              <p class="field__error" id="adopt-email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="adopt-city">Місто</label>
+              <select class="field__control" id="adopt-city" name="city" required>
+                <option value="">Оберіть місто</option>
+                <option>Київ</option>
+                <option>Київська область</option>
+                <option>Інше місто</option>
+              </select>
+              <p class="field__error" id="adopt-city-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <fieldset class="field field--group">
+            <legend class="field__label">Де ви живете?</legend>
+            <label class="choice"><input type="radio" name="home" value="Квартира" required> Квартира</label>
+            <label class="choice"><input type="radio" name="home" value="Будинок"> Будинок</label>
+          </fieldset>
+          <div class="field">
+            <label class="field__label" for="adopt-message">Чому ви хочете взяти Річі?</label>
+            <textarea class="field__control" id="adopt-message" name="message" rows="5" required minlength="10"></textarea>
+            <p class="field__error" id="adopt-message-error" aria-live="polite"></p>
+          </div>
+          <label class="choice">
+            <input type="checkbox" name="agree" value="yes" required>
+            Погоджуюся на обробку персональних даних
+          </label>
+          <button class="btn btn--primary" type="submit">Надіслати анкету</button>
+          <p class="form__result" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">Домівка</p>
+        <p class="site-footer__slogan">знайди свого друга</p>
+        <p>Платформа для адопції котів і собак із притулків України. Ми не продаємо тварин: кожна з них має куратора, щеплення та історію.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Розділи</h2>
+        <ul class="site-footer__list">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="pets.html">Тварини</a></li>
+            <li><a href="help.html">Як допомогти</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:hello@domivka.example">hello@domivka.example</a></li>
+          <li>Київ, вул. Січових Стрільців</li>
+          <li>Пн–Пт, 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Домівка. Навчальний проєкт. Фото тварин: Unsplash.</p>
+      <p>Сьогодні: <time id="current-date" datetime="2026-12-13">13.12.2026</time></p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

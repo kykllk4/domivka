@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тварини, що шукають дім — Домівка</title>
+  <meta name="description" content="Каталог котів і собак із притулків: фільтр за видом, містом і віком, картки з характером і станом здоров’я.">
+  <meta name="theme-color" content="#1F4E4A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-pets">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Домівка — на головну">
+        <img class="logo__img" src="images/logo.svg" alt="Логотип Домівка" width="160" height="48">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="pets.html" aria-current="page">Тварини</a></li>
+          <li class="nav__item"><a class="nav__link" href="help.html">Як допомогти</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html">Про нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Змінити тему">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__text">Змінити тему</span>
+        </button>
+        <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
+        <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="page-head" aria-labelledby="pets-title">
+      <div class="container">
+        <h1 class="page-head__title" id="pets-title">Тварини, що шукають дім</h1>
+        <p class="page-head__lead">Усі тварини щеплені й оглянуті ветеринаром. Натисніть на картку, щоб прочитати історію та заповнити анкету.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Каталог тварин">
+      <div class="container">
+        <form class="filters" id="filters" action="pets.html" method="get">
+          <div class="field">
+            <label class="field__label" for="filter-kind">Вид</label>
+            <select class="field__control" id="filter-kind" name="kind">
+              <option value="all">Усі</option>
+              <option value="cat">Коти</option>
+              <option value="dog">Собаки</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-city">Місто</label>
+            <select class="field__control" id="filter-city" name="city">
+              <option value="all">Усі міста</option>
+              <option>Київ</option>
+              <option>Львів</option>
+              <option>Одеса</option>
+              <option>Дніпро</option>
+              <option>Харків</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-age">Вік</label>
+            <select class="field__control" id="filter-age" name="age">
+              <option value="all">Будь-який</option>
+              <option value="young">До 1 року</option>
+              <option value="adult">1–4 роки</option>
+              <option value="senior">5 років і старші</option>
+            </select>
+          </div>
+          <button class="btn btn--primary filters__submit" type="submit">Показати</button>
+        </form>
+        <p class="filters__count" id="pets-count" aria-live="polite">Знайдено тварин: 12</p>
+
+        <div class="pets-grid pets-grid--catalog" id="pets-grid">
+          <article class="pet-card" data-kind="dog" data-city="Київ" data-age="senior">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Річі</h2>
+                <p class="pet-card__meta">Собака · хлопчик · 5 років · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">стерилізований</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Київ" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-masia.jpg" alt="Біло-руда кішка Мася дивиться в камеру" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Мася</h2>
+                <p class="pet-card__meta">Кіт · дівчинка · 2 роки · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплена</li><li class="tag">стерилізована</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Одеса" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-korzhyk.jpg" alt="Руде-білий коргі Коржик на зеленій траві" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Коржик</h2>
+                <p class="pet-card__meta">Собака · хлопчик · 4 роки · Одеса</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">любить дітей</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Дніпро" data-age="young">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-sriblo.jpg" alt="Сріблясте смугасте кошеня Срібло позіхає на підлозі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Срібло</h2>
+                <p class="pet-card__meta">Кіт · хлопчик · 3 місяці · Дніпро</p>
+                <ul class="pet-card__tags"><li class="tag tag--urgent">терміново</li><li class="tag">щеплений</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Київ" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-bonia.jpg" alt="Чорний мопс Боня в джинсовій курточці" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Боня</h2>
+                <p class="pet-card__meta">Собака · хлопчик · 3 роки · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">стерилізований</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Київ" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-latka.jpg" alt="Трикольорова кішка Латка сидить на сірому пледі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Латка</h2>
+                <p class="pet-card__meta">Кіт · дівчинка · 4 роки · Київ</p>
+                <ul class="pet-card__tags"><li class="tag">щеплена</li><li class="tag">стерилізована</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Львів" data-age="young">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-tosia.jpg" alt="Маленька пухнаста собачка Тося на зеленому тлі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Тося</h2>
+                <p class="pet-card__meta">Собака · дівчинка · 1 рік · Львів</p>
+                <ul class="pet-card__tags"><li class="tag tag--urgent">терміново</li><li class="tag">щеплена</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Харків" data-age="senior">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-dym.jpg" alt="Сірий кіт Дим з жовтими очима" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Дим</h2>
+                <p class="pet-card__meta">Кіт · хлопчик · 5 років · Харків</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">стерилізований</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Дніпро" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-bila.jpg" alt="Світла собака Біла сидить у парку" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Біла</h2>
+                <p class="pet-card__meta">Собака · дівчинка · 2 роки · Дніпро</p>
+                <ul class="pet-card__tags"><li class="tag">щеплена</li><li class="tag">стерилізована</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Львів" data-age="adult">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-kava.jpg" alt="Руда кішка Кава із зеленими очима на траві" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Кава</h2>
+                <p class="pet-card__meta">Кіт · дівчинка · 3 роки · Львів</p>
+                <ul class="pet-card__tags"><li class="tag">щеплена</li><li class="tag">спокійна</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="dog" data-city="Харків" data-age="senior">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/dog-dzhek.jpg" alt="Коричнево-білий пес Джек у блакитному нашийнику" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Джек</h2>
+                <p class="pet-card__meta">Собака · хлопчик · 6 років · Харків</p>
+                <ul class="pet-card__tags"><li class="tag tag--urgent">терміново</li><li class="tag">щеплений</li><li class="tag">стерилізований</li></ul>
+              </div>
+            </a>
+          </article>
+          <article class="pet-card" data-kind="cat" data-city="Одеса" data-age="young">
+            <a class="pet-card__link" href="pet.html">
+              <div class="pet-card__media">
+                <img src="images/cat-ruzhyk.jpg" alt="Біло-рудий кіт Рижик сидить на столі" width="640" height="800" loading="lazy">
+              </div>
+              <div class="pet-card__body">
+                <h2 class="pet-card__name">Рижик</h2>
+                <p class="pet-card__meta">Кіт · хлопчик · 1 рік · Одеса</p>
+                <ul class="pet-card__tags"><li class="tag">щеплений</li><li class="tag">грайливий</li></ul>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">Домівка</p>
+        <p class="site-footer__slogan">знайди свого друга</p>
+        <p>Платформа для адопції котів і собак із притулків України. Ми не продаємо тварин: кожна з них має куратора, щеплення та історію.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Розділи</h2>
+        <ul class="site-footer__list">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="pets.html">Тварини</a></li>
+            <li><a href="help.html">Як допомогти</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:hello@domivka.example">hello@domivka.example</a></li>
+          <li>Київ, вул. Січових Стрільців</li>
+          <li>Пн–Пт, 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Домівка. Навчальний проєкт. Фото тварин: Unsplash.</p>
+      <p>Сьогодні: <time id="current-date" datetime="2026-12-13">13.12.2026</time></p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
