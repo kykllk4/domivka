@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -49,7 +50,7 @@
         <ol class="breadcrumbs__list">
           <li><a href="index.html">Головна</a></li>
           <li><a href="pets.html">Тварини</a></li>
-          <li aria-current="page">Річі</li>
+          <li aria-current="page" id="pet-crumb">Річі</li>
         </ol>
       </nav>
     </div>
@@ -57,15 +58,16 @@
     <section class="pet-profile" aria-labelledby="pet-title">
       <div class="container pet-profile__grid">
         <div class="pet-profile__media">
-          <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="848">
+          <img id="pet-photo" src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="848">
+          <div class="gallery" id="pet-gallery" hidden></div>
         </div>
         <div class="pet-profile__info">
-          <p class="eyebrow">Собака · Київ · притулок «Сіріус»</p>
+          <p class="eyebrow" id="pet-eyebrow">Собака · Київ · притулок «Сіріус»</p>
           <h1 class="pet-profile__name" id="pet-title">Річі</h1>
-          <p class="pet-profile__lead">Спокійний і ласкавий ретривер, який обожнює довгі прогулянки й дітей. Шукає родину, де його будуть брати з собою на природу.</p>
+          <p class="pet-profile__lead" id="pet-lead">Спокійний і ласкавий ретривер, який обожнює довгі прогулянки й дітей. Шукає родину, де його будуть брати з собою на природу.</p>
           <table class="facts">
             <caption class="visually-hidden">Основні дані про Річі</caption>
-            <tbody>
+            <tbody id="pet-facts">
               <tr><th scope="row">Вік</th><td>5 років</td></tr>
               <tr><th scope="row">Стать</th><td>Хлопчик</td></tr>
               <tr><th scope="row">Розмір</th><td>Великий, 32 кг</td></tr>
@@ -75,7 +77,17 @@
               <tr><th scope="row">Інші тварини</th><td>Спокійний з собаками, котів ігнорує</td></tr>
             </tbody>
           </table>
-          <a class="btn btn--primary" href="#adopt">Заповнити анкету</a>
+          <div class="pet-profile__actions">
+            <a class="btn btn--primary" href="#adopt">Заповнити анкету</a>
+            <button class="btn btn--ghost" id="fav-btn" type="button" aria-pressed="false" hidden>До обраних</button>
+          </div>
+          <div class="share" id="share" hidden>
+            <span class="share__label">Поділитися:</span>
+            <a class="share__link" id="share-tg" href="#" target="_blank" rel="noopener">Telegram</a>
+            <a class="share__link" id="share-viber" href="#">Viber</a>
+            <a class="share__link" id="share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+            <button class="share__link" id="share-copy" type="button">Копіювати посилання</button>
+          </div>
         </div>
       </div>
     </section>
@@ -83,18 +95,20 @@
     <section class="section section--sand" aria-labelledby="pet-story-title">
       <div class="container narrow">
         <h2 class="section__title" id="pet-story-title">Історія Річі</h2>
-        <p>Річі потрапив до притулку навесні 2025 року: його знайшли волонтери біля траси під Києвом, худого й наляканого. За кілька місяців він набрав вагу, пройшов лікування й тепер вітає кожного відвідувача хвостом.</p>
+        <p id="pet-story">Річі потрапив до притулку навесні 2025 року: його знайшли волонтери біля траси під Києвом, худого й наляканого. За кілька місяців він набрав вагу, пройшов лікування й тепер вітає кожного відвідувача хвостом.</p>
         <div class="more" id="pet-more" hidden>
           <p>Річі знає команди «сидіти», «лежати», «поруч» і добре ходить на повідку. Він не гавкає вдома і спокійно лишається сам на кілька годин. Найбільше любить плавати й гратися з м’ячем.</p>
           <p>Куратор Ірина розповість про його звички під час знайомства та допоможе з адаптацією в перші тижні.</p>
         </div>
         <button class="btn btn--text show-more" type="button" aria-expanded="false" aria-controls="pet-more" data-more-label="Згорнути">Показати більше</button>
+        <div id="pet-extra">
         <h3 class="subhead">Що потрібно Річі</h3>
         <ul class="check-list">
           <li>Будинок із двором або квартира поруч із парком</li>
           <li>Дві прогулянки на день, щонайменше по годині</li>
           <li>Родина, готова до великої та трохи линючої собаки</li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -102,9 +116,10 @@
       <div class="container form-layout">
         <div class="form-layout__intro">
           <h2 class="section__title" id="adopt-title">Анкета на усиновлення</h2>
-          <p>Анкету прочитає куратор Річі й зателефонує протягом двох робочих днів. Заповнення ні до чого не зобов’язує.</p>
+          <p id="adopt-intro">Анкету прочитає куратор Річі й зателефонує протягом двох робочих днів. Заповнення ні до чого не зобов’язує.</p>
         </div>
         <form class="form" id="adoption-form" action="#" method="post" data-validate>
+          <input type="hidden" name="pet" id="adopt-pet" value="richi">
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="adopt-name">Ім’я та прізвище</label>
@@ -113,7 +128,7 @@
             </div>
             <div class="field">
               <label class="field__label" for="adopt-phone">Телефон</label>
-              <input class="field__control" id="adopt-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required pattern="[+0-9 ()-]{10,}">
+              <input class="field__control" id="adopt-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required pattern="[\+0-9 \(\)\-]{10,}">
               <p class="field__error" id="adopt-phone-error" aria-live="polite"></p>
             </div>
           </div>
@@ -140,7 +155,7 @@
             <label class="choice"><input type="radio" name="home" value="Будинок"> Будинок</label>
           </fieldset>
           <div class="field">
-            <label class="field__label" for="adopt-message">Чому ви хочете взяти Річі?</label>
+            <label class="field__label" for="adopt-message" id="adopt-message-label">Чому ви хочете взяти Річі?</label>
             <textarea class="field__control" id="adopt-message" name="message" rows="5" required minlength="10"></textarea>
             <p class="field__error" id="adopt-message-error" aria-live="polite"></p>
           </div>
@@ -188,5 +203,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -87,7 +88,7 @@
             <thead>
               <tr><th scope="col">Притулок</th><th scope="col">Місто</th><th scope="col">Потреба</th><th scope="col">Терміновість</th></tr>
             </thead>
-            <tbody>
+            <tbody id="needs-body">
               <tr><td>«Сіріус»</td><td>Київ</td><td>Сухий корм для великих собак</td><td><span class="tag tag--urgent">терміново</span></td></tr>
               <tr><td>«Хатинка»</td><td>Львів</td><td>Наповнювач і пелюшки</td><td><span class="tag">цього місяця</span></td></tr>
               <tr><td>«Друзі»</td><td>Одеса</td><td>Волонтери для вигулу у вихідні</td><td><span class="tag">постійно</span></td></tr>
@@ -187,5 +188,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

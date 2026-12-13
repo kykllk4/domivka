@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -71,9 +72,9 @@
           <h2 class="section__title" id="looking-title">Шукають дім</h2>
           <a class="link-arrow" href="pets.html">Усі тварини</a>
         </div>
-        <div class="pets-grid">
+        <div class="pets-grid" data-pets="4">
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=richi">
               <div class="pet-card__media">
                 <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="800" loading="lazy">
               </div>
@@ -85,7 +86,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=masia">
               <div class="pet-card__media">
                 <img src="images/cat-masia.jpg" alt="Біло-руда кішка Мася дивиться в камеру" width="640" height="800" loading="lazy">
               </div>
@@ -97,7 +98,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=korzhyk">
               <div class="pet-card__media">
                 <img src="images/dog-korzhyk.jpg" alt="Руде-білий коргі Коржик на зеленій траві" width="640" height="800" loading="lazy">
               </div>
@@ -109,7 +110,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=sriblo">
               <div class="pet-card__media">
                 <img src="images/cat-sriblo.jpg" alt="Сріблясте смугасте кошеня Срібло позіхає на підлозі" width="640" height="800" loading="lazy">
               </div>
@@ -167,6 +168,14 @@
       </div>
     </section>
 
+    <section class="section section--sand" id="stories-more" aria-labelledby="stories-more-title" hidden>
+      <div class="container">
+        <h2 class="section__title" id="stories-more-title">Ще історії «Знайшли дім»</h2>
+        <div class="stories" id="stories-list"></div>
+        <p><a class="link-arrow" href="account.html#story">Розповісти свою історію</a></p>
+      </div>
+    </section>
+
     <section class="section section--brand" aria-labelledby="cta-title">
       <div class="container cta">
         <h2 class="cta__title" id="cta-title">Не можете взяти тварину? Допоможіть інакше</h2>
@@ -209,5 +218,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

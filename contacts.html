@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -102,7 +103,7 @@
     <section class="section section--sand" aria-labelledby="faq-title">
       <div class="container narrow">
         <h2 class="section__title" id="faq-title">Поширені запитання</h2>
-        <div class="faq">
+        <div class="faq" id="faq-list">
           <details class="faq__item">
             <summary class="faq__q">Чи потрібно платити за тварину?</summary>
             <div class="faq__a"><p>Ні. Адопція безкоштовна. Деякі притулки просять добровільний внесок на корм, але це не обов’язково.</p></div>
@@ -157,5 +158,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

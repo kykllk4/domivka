@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Особистий кабінет — Домівка</title>
+  <meta name="description" content="Особистий кабінет Домівки: профіль, анкети на усиновлення, обрані тварини; кабінет куратора й адміністратора.">
+  <meta name="theme-color" content="#1F4E4A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-account">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Домівка — на головну">
+        <img class="logo__img" src="images/logo.svg" alt="Логотип Домівка" width="160" height="48">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="pets.html">Тварини</a></li>
+          <li class="nav__item"><a class="nav__link" href="help.html">Як допомогти</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html">Про нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Змінити тему">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__text">Змінити тему</span>
+        </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
+        <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
+        <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="page-head" aria-labelledby="account-title">
+      <div class="container account-head">
+        <div>
+          <h1 class="page-head__title" id="account-title">Особистий кабінет</h1>
+          <p class="page-head__lead" id="account-hello">Щоб відкрити кабінет, <a href="login.html">увійдіть або зареєструйтеся</a>.</p>
+        </div>
+        <button class="btn btn--ghost" id="logout-btn" type="button" hidden>Вийти</button>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Розділи кабінету">
+      <div class="container account" id="account-app"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">Домівка</p>
+        <p class="site-footer__slogan">знайди свого друга</p>
+        <p>Платформа для адопції котів і собак із притулків України. Ми не продаємо тварин: кожна з них має куратора, щеплення та історію.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Розділи</h2>
+        <ul class="site-footer__list">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="pets.html">Тварини</a></li>
+            <li><a href="help.html">Як допомогти</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:hello@domivka.example">hello@domivka.example</a></li>
+          <li>Київ, вул. Січових Стрільців</li>
+          <li>Пн–Пт, 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Домівка. Навчальний проєкт. Фото тварин: Unsplash.</p>
+      <p>Сьогодні: <time id="current-date" datetime="2026-12-13">13.12.2026</time></p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/account.js"></script>
+</body>
+</html>

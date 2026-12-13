@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -48,7 +49,7 @@
       <div class="container page-head__grid">
         <div>
           <h1 class="page-head__title" id="about-title">Ми хочемо, щоб у кожної тварини була домівка</h1>
-          <p class="page-head__lead">Домівка з’явилася, коли волонтери втомилися шукати господарів через десятки чатів і сторінок. Ми зібрали тварин, притулки й людей, які хочуть допомогти, в одному місці.</p>
+          <p class="page-head__lead" data-content="about.lead">Домівка з’явилася, коли волонтери втомилися шукати господарів через десятки чатів і сторінок. Ми зібрали тварин, притулки й людей, які хочуть допомогти, в одному місці.</p>
         </div>
         <img class="page-head__img page-head__img--tall" src="images/about-kiss.jpg" alt="Жінка цілує золотистого ретривера на лісовій стежці" width="1000" height="1250">
       </div>
@@ -78,7 +79,7 @@
       <div class="container split">
         <div>
           <h2 class="section__title" id="partners-title">Притулки-партнери</h2>
-          <ul class="partner-list">
+          <ul class="partner-list" id="partners-list">
             <li><strong>«Сіріус»</strong>, Київська область: понад 3000 собак і котів</li>
             <li><strong>«Хатинка»</strong>, Львів: коти та кошенята</li>
             <li><strong>«Друзі»</strong>, Одеса: собаки після евакуації</li>
@@ -93,7 +94,7 @@
     <section class="section section--sand" aria-labelledby="rules-title">
       <div class="container narrow">
         <h2 class="section__title" id="rules-title">Правила відповідальної адопції</h2>
-        <ol class="number-list number-list--big">
+        <ol class="number-list number-list--big" data-content="about.rules" data-list>
           <li>Тварина живе 10–15 років. Подумайте, чи готові ви до цього терміну.</li>
           <li>Погодьте рішення з усіма членами родини та орендодавцем.</li>
           <li>Заплануйте витрати на корм, ветеринара та щеплення.</li>
@@ -137,5 +138,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

@@ -33,6 +33,7 @@
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Змінити тему</span>
         </button>
+        <a class="btn btn--ghost btn--sm site-header__account" id="account-link" href="login.html">Увійти</a>
         <a class="btn btn--primary btn--sm site-header__cta" href="pets.html">Знайти друга</a>
         <button class="burger" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Відкрити меню">
           <span class="burger__line"></span>
@@ -53,9 +54,40 @@
 
     <section class="section section--tight" aria-label="Каталог тварин">
       <div class="container">
-        <div class="pets-grid pets-grid--catalog">
+        <form class="filters" id="filters" role="search" aria-label="Фільтри та пошук" hidden>
+          <div class="field filters__search">
+            <label class="field__label" for="f-q">Пошук</label>
+            <input class="field__control" id="f-q" name="q" type="search" placeholder="Кличка або слово з опису">
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-kind">Вид</label>
+            <select class="field__control" id="f-kind" name="kind"><option value="">Усі</option><option value="cat">Коти</option><option value="dog">Собаки</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-age">Вік</label>
+            <select class="field__control" id="f-age" name="age"><option value="">Будь-який</option><option value="young">До 1 року</option><option value="adult">1–4 роки</option><option value="senior">5 років і більше</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-sex">Стать</label>
+            <select class="field__control" id="f-sex" name="sex"><option value="">Будь-яка</option><option value="male">Хлопчик</option><option value="female">Дівчинка</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-size">Розмір</label>
+            <select class="field__control" id="f-size" name="size"><option value="">Будь-який</option><option value="small">Малий</option><option value="medium">Середній</option><option value="large">Великий</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-city">Місто</label>
+            <select class="field__control" id="f-city" name="city"><option value="">Усі міста</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-sort">Сортування</label>
+            <select class="field__control" id="f-sort" name="sort"><option value="">Спочатку термінові</option><option value="new">Спочатку нові</option><option value="age_asc">Від молодших</option><option value="age_desc">Від старших</option></select>
+          </div>
+        </form>
+        <p class="filters__count" id="pets-count" role="status"></p>
+        <div class="pets-grid pets-grid--catalog" data-pets="all">
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=richi">
               <div class="pet-card__media">
                 <img src="images/dog-richi.jpg" alt="Золотистий ретривер Річі усміхається на синьому тлі" width="640" height="800" loading="lazy">
               </div>
@@ -67,7 +99,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=masia">
               <div class="pet-card__media">
                 <img src="images/cat-masia.jpg" alt="Біло-руда кішка Мася дивиться в камеру" width="640" height="800" loading="lazy">
               </div>
@@ -79,7 +111,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=korzhyk">
               <div class="pet-card__media">
                 <img src="images/dog-korzhyk.jpg" alt="Руде-білий коргі Коржик на зеленій траві" width="640" height="800" loading="lazy">
               </div>
@@ -91,7 +123,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=sriblo">
               <div class="pet-card__media">
                 <img src="images/cat-sriblo.jpg" alt="Сріблясте смугасте кошеня Срібло позіхає на підлозі" width="640" height="800" loading="lazy">
               </div>
@@ -103,7 +135,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=bonia">
               <div class="pet-card__media">
                 <img src="images/dog-bonia.jpg" alt="Чорний мопс Боня в джинсовій курточці" width="640" height="800" loading="lazy">
               </div>
@@ -115,7 +147,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=latka">
               <div class="pet-card__media">
                 <img src="images/cat-latka.jpg" alt="Трикольорова кішка Латка сидить на сірому пледі" width="640" height="800" loading="lazy">
               </div>
@@ -127,7 +159,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=tosia">
               <div class="pet-card__media">
                 <img src="images/dog-tosia.jpg" alt="Маленька пухнаста собачка Тося на зеленому тлі" width="640" height="800" loading="lazy">
               </div>
@@ -139,7 +171,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=dym">
               <div class="pet-card__media">
                 <img src="images/cat-dym.jpg" alt="Сірий кіт Дим з жовтими очима" width="640" height="800" loading="lazy">
               </div>
@@ -151,7 +183,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=bila">
               <div class="pet-card__media">
                 <img src="images/dog-bila.jpg" alt="Світла собака Біла сидить у парку" width="640" height="800" loading="lazy">
               </div>
@@ -163,7 +195,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=kava">
               <div class="pet-card__media">
                 <img src="images/cat-kava.jpg" alt="Руда кішка Кава із зеленими очима на траві" width="640" height="800" loading="lazy">
               </div>
@@ -175,7 +207,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=dzhek">
               <div class="pet-card__media">
                 <img src="images/dog-dzhek.jpg" alt="Коричнево-білий пес Джек у блакитному нашийнику" width="640" height="800" loading="lazy">
               </div>
@@ -187,7 +219,7 @@
             </a>
           </article>
           <article class="pet-card">
-            <a class="pet-card__link" href="pet.html">
+            <a class="pet-card__link" href="pet.html?id=ruzhyk">
               <div class="pet-card__media">
                 <img src="images/cat-ruzhyk.jpg" alt="Біло-рудий кіт Рижик сидить на столі" width="640" height="800" loading="lazy">
               </div>
@@ -236,5 +268,6 @@
   </footer>
 
   <script src="./js/main.js"></script>
+  <script src="./js/api.js"></script>
 </body>
 </html>

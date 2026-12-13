@@ -1,2 +1,8 @@
 Thumbs.db
 .DS_Store
+node_modules/
+.env
+data/*.db
+data/*.db-*
+images/uploads/*
+!images/uploads/.gitkeep

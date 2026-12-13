@@ -1,5 +1,6 @@
 /* ==========================================================
    Домівка — main.js (ЛР4: DOM, події, форми, LocalStorage)
+   Робота з сервером (вхід, каталог, кабінет) — у файлах api.js і account.js
    Підключається на всіх сторінках: <script src="./js/main.js"></script>
    ========================================================== */
 'use strict';
@@ -139,6 +140,10 @@ const RULES = {
     check: (value) => value.trim().length >= 10,
     message: 'Повідомлення має містити щонайменше 10 символів.',
   },
+  password: {
+    check: (value) => value.length >= 8,
+    message: 'Пароль має містити щонайменше 8 символів.',
+  },
 };
 
 function initForms() {
@@ -163,6 +168,13 @@ function initForms() {
       });
 
       const result = form.querySelector('.form__result');
+
+      // якщо сайт працює через сервер, js/api.js надсилає дані на бекенд
+      if (isValid && typeof sendForm === 'function') {
+        sendForm(form);
+        return;
+      }
+
       if (isValid) {
         form.reset();
         result.className = 'form__result form__result--success';
