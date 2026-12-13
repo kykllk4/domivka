@@ -27,38 +27,39 @@
 
 ```
 domivka/
-├── index.html
-├── pets.html
-├── pet.html
-├── help.html
-├── about.html
-├── contacts.html
-├── login.html
-├── account.html
-├── css/
-│   ├── style.css    # головний файл, @import модулів
-│   ├── base.css
-│   ├── layout.css
-│   ├── components.css
-│   ├── pages.css
-│   ├── responsive.css
-│   ├── theme.css
-│   └── account.css  # фільтри, «Обрані», галерея, вхід, кабінет
-├── js/
-│   ├── main.js      # ЛР4: DOM, події, валідація форм
-│   ├── api.js       # робота з сервером: каталог, картка тварини, форми, вхід
-│   └── account.js   # особистий кабінет
-├── server/          # бекенд Node.js + Express
-│   ├── index.js     # запуск сервера, підключення маршрутів
-│   ├── db.js        # таблиці бази SQLite
-│   ├── auth.js      # реєстрація, вхід, ролі
-│   ├── validation.js
-│   ├── seed.js      # початкові дані й тестові акаунти
-│   └── routes/      # pets, applications, favorites, users, content
-├── data/            # файл бази domivka.db (створюється автоматично)
-├── images/          # логотип, favicon, фото тварин; uploads/ - фото, які додають куратори
-├── package.json
-└── README.md
+    index.html
+    pets.html
+    pet.html
+    help.html
+    about.html
+    contacts.html
+    login.html
+    account.html
+    css/
+        style.css    # головний файл, @import модулів
+        base.css
+        layout.css
+        components.css
+        pages.css
+        responsive.css
+        theme.css
+        account.css  # фільтри, «Обрані», галерея, вхід, кабінет
+    js/
+        main.js      # ЛР4: головний модуль
+        modules/     # ЛР4: menu, theme, dom, events, forms
+        api.js       # робота з сервером: каталог, картка тварини, форми, вхід
+        account.js   # особистий кабінет
+    server/          # бекенд Node.js + Express
+        index.js     # запуск сервера, підключення маршрутів
+        db.js        # таблиці бази SQLite
+        auth.js      # реєстрація, вхід, ролі
+        validation.js
+        seed.js      # початкові дані й тестові акаунти
+        routes/      # pets, applications, favorites, users, content
+    data/            # файл бази domivka.db (створюється автоматично)
+    images/          # логотип, favicon, фото тварин; uploads/ - фото, які додають куратори
+    package.json
+    README.md
 ```
 
 ## Технології (ЛР2)
@@ -118,7 +119,11 @@ npm start
 
 ## JavaScript (ЛР4)
 
-Уся логіка - у файлі `js/main.js`, який підключено на всіх сторінках (`<script src="./js/main.js"></script>`).
+Код розбито на ES-модулі (`import` / `export`). Головний файл `js/main.js` підключено на всіх сторінках як модуль
+(`<script type="module" src="./js/main.js"></script>`), він імпортує функції з каталогу `js/modules`:
+`menu.js`, `theme.js`, `dom.js`, `events.js`, `forms.js`.
+
+Асинхронна робота з сервером (проміси, `fetch`, `async` / `await`, обробка помилок через `try` / `catch`) - у файлах `api.js` і `account.js`.
 
 | Функція | Що робить | Технології |
 |---|---|---|
