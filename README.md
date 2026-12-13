@@ -1,4 +1,4 @@
-# Домівка — знайди свого друга
+# Домівка - знайди свого друга
 
 Навчальний вебсайт для адопції котів і собак із притулків України. Проєкт виконується в межах
 дисципліни «Веб-орієнтована розробка програмного забезпечення» (КПІ ім. Ігоря Сікорського).
@@ -25,24 +25,27 @@
 
 ```
 domivka/
-├── index.html
-├── pets.html
-├── pet.html
-├── help.html
-├── about.html
-├── contacts.html
-├── css/
-│   ├── style.css    # головний файл, @import модулів
-│   ├── base.css
-│   ├── layout.css
-│   ├── components.css
-│   ├── pages.css
-│   ├── responsive.css
-│   └── theme.css
-├── js/
-│   └── main.js
-├── images/          # логотип, favicon, оптимізовані фото тварин (JPEG, 640–1400 px)
-└── README.md
+    index.html
+    pets.html
+    pet.html
+    help.html
+    about.html
+    contacts.html
+    css/
+        style.css    # головний файл, @import модулів
+        base.css
+        layout.css
+        components.css
+        pages.css
+        responsive.css
+        theme.css
+    js/
+        main.js      # головний модуль
+        modules/     # menu, theme, dom, events, forms, pets
+    data/
+        pets.json    # список тварин для каталогу
+    images/          # логотип, favicon, оптимізовані фото тварин (JPEG, 640-1400 px)
+    README.md
 ```
 
 ## Технології (ЛР2)
@@ -50,8 +53,8 @@ domivka/
 - HTML5: семантичні елементи `header`, `nav`, `main`, `section`, `article`, `footer`, `table`, `details`, `dl`.
 - Доступність: атрибути `alt` у всіх зображеннях, `label` для кожного поля, `aria-label`, `aria-current`, посилання «Перейти до змісту».
 - Форми: анкета на усиновлення (`pet.html`), анкета волонтера (`help.html`), зворотний зв’язок (`contacts.html`).
-- Валідація: усі сторінки перевірені W3C Markup Validation Service — 0 помилок і 0 попереджень.
-- Оптимізація зображень: фото стиснуті до JPEG з якістю ~72 % та шириною 640–1400 px, `loading="lazy"`, задані `width`/`height`.
+- Валідація: усі сторінки перевірені W3C Markup Validation Service - 0 помилок і 0 попереджень.
+- Оптимізація зображень: фото стиснуті до JPEG з якістю ~72 % та шириною 640-1400 px, `loading="lazy"`, задані `width`/`height`.
 
 ## Як запустити
 
@@ -80,17 +83,19 @@ python -m http.server 8000
 
 Застосовані технології:
 
-- **CSS Custom Properties** — палітра брендбуку ЛР1 (`#1F4E4A`, `#FBF6EE`, `#F1E3CF`, `#E07A3F`…) і шрифти Unbounded / Manrope / Caveat.
-- **CSS Grid** — сітка карток тварин, hero, двоколонкові блоки, форми, футер.
-- **Flexbox** — шапка, меню, кнопки, теги.
-- **Медіазапити `@media`** — 4 контрольні точки; на планшеті та смартфоні меню перетворюється на бургер.
-- **HTML5-валідація + CSS** — `required`, `minlength`, `type="email"`, `pattern` та псевдокласи `:user-invalid` / `:user-valid` для підсвітки полів.
-- **Мікроанімації** — підйом картки на 2px і збільшення фото при наведенні, натискання кнопок, плавна поява hero; вимикаються при `prefers-reduced-motion`.
-- **Кросбраузерність** — перевірено в Google Chrome і Microsoft Edge на ПК та в режимі емуляції пристроїв; для Safari додано префікс `-webkit-backdrop-filter`, використані властивості підтримуються Firefox і Safari останніх версій.
+- **CSS Custom Properties** - палітра брендбуку ЛР1 (`#1F4E4A`, `#FBF6EE`, `#F1E3CF`, `#E07A3F`…) і шрифти Unbounded / Manrope / Caveat.
+- **CSS Grid** - сітка карток тварин, hero, двоколонкові блоки, форми, футер.
+- **Flexbox** - шапка, меню, кнопки, теги.
+- **Медіазапити `@media`** - 4 контрольні точки; на планшеті та смартфоні меню перетворюється на бургер.
+- **HTML5-валідація + CSS** - `required`, `minlength`, `type="email"`, `pattern` та псевдокласи `:user-invalid` / `:user-valid` для підсвітки полів.
+- **Мікроанімації** - підйом картки на 2px і збільшення фото при наведенні, натискання кнопок, плавна поява hero; вимикаються при `prefers-reduced-motion`.
+- **Кросбраузерність** - перевірено в Google Chrome і Microsoft Edge на ПК та в режимі емуляції пристроїв; для Safari додано префікс `-webkit-backdrop-filter`, використані властивості підтримуються Firefox і Safari останніх версій.
 
 ## JavaScript (ЛР4)
 
-Уся логіка — у файлі `js/main.js`, який підключено на всіх сторінках (`<script src="./js/main.js"></script>`).
+Код розбито на ES-модулі (`import` / `export`). Головний файл `js/main.js` підключено на всіх сторінках як модуль
+(`<script type="module" src="./js/main.js"></script>`), він імпортує функції з каталогу `js/modules`:
+`menu.js`, `theme.js`, `dom.js`, `events.js`, `forms.js`, `pets.js`.
 
 | Функція | Що робить | Технології |
 |---|---|---|
@@ -102,10 +107,14 @@ python -m http.server 8000
 | `initTheme()` | кнопка «Змінити тему» перемикає клас `dark-theme`, тема зберігається | Events, classList, LocalStorage |
 | `initNavHover()` | підсвічує пункт меню при наведенні миші класом `is-hovered` | mouseenter / mouseleave |
 | `initFontSizeKeys()` | клавіші ArrowUp / ArrowDown збільшують і зменшують шрифт | keydown |
+| `loadPets()` | завантажує тварин із `data/pets.json` і створює картки каталогу; при помилці показує повідомлення | fetch, Promise, async/await, try/catch |
 | `initForms()` | `preventDefault()`, зчитування полів через `FormData`, вивід у консоль, валідація, повідомлення «Форма успішно надіслана!» | Events, FormData, Validation |
 
-Правила валідації: ім’я — щонайменше 3 символи; email — містить `@` і домен; телефон — щонайменше 10 цифр;
-місто — обране зі списку; повідомлення — щонайменше 10 символів. При помилці поле підсвічується червоним,
+Правила валідації: ім’я - щонайменше 3 символи; email - містить `@` і домен; телефон - щонайменше 10 цифр;
+місто - обране зі списку; повідомлення - щонайменше 10 символів. При помилці поле підсвічується червоним,
 а текст помилки з’являється під полем. При успішній перевірці форма очищається.
 
 LocalStorage (бонус): зберігається тема сайту (dark / light).
+
+Модулі та `fetch` не працюють, якщо відкрити файл подвійним кліком (`file://`), тому сайт запускається через
+локальний сервер, наприклад розширення Live Server у VS Code або команду `python -m http.server` у каталозі проєкту.

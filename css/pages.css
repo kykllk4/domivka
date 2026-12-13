@@ -78,3 +78,6 @@
 .contact-list dt { font-weight: 700; color: var(--c-muted); }
 .contact-list dd { margin: 0; font-weight: 600; }
 .contacts__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-l); }
+
+/* Повідомлення під час завантаження каталогу (ЛР4, модуль pets.js) */
+.pets-grid__status { grid-column: 1 / -1; color: var(--c-muted); }
