@@ -1,7 +1,7 @@
 {
   "name": "domivka",
   "version": "1.0.0",
-  "description": "Домівка — сайт адопції тварин із притулків. Сервер Node.js + Express + SQLite.",
+  "description": "Домівка - сайт адопції тварин із притулків. Сервер Node.js + Express + SQLite.",
   "main": "server/index.js",
   "private": true,
   "scripts": {

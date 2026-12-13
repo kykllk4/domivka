@@ -1,6 +1,6 @@
 /* ==========================================================
-   auth.js — реєстрація, вхід, вихід, профіль і перевірка ролей
-   Пароль зберігається лише як хеш (bcrypt), користувач — у сесії.
+   auth.js - реєстрація, вхід, вихід, профіль і перевірка ролей
+   Пароль зберігається лише як хеш (bcrypt), користувач - у сесії.
    ========================================================== */
 'use strict';
 
@@ -27,7 +27,7 @@ function loadUser(req, res, next) {
   if (req.session.userId) {
     const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId);
     if (user && !user.blocked) req.user = user;
-    else delete req.session.userId; // заблокований або видалений — виходимо
+    else delete req.session.userId; // заблокований або видалений - виходимо
   }
   next();
 }
@@ -37,7 +37,7 @@ function requireAuth(req, res, next) {
   res.status(401).json({ error: 'Потрібно увійти в акаунт.' });
 }
 
-// requireRole('curator', 'admin') — доступ лише для цих ролей
+// requireRole('curator', 'admin') - доступ лише для цих ролей
 function requireRole(...roles) {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ error: 'Потрібно увійти в акаунт.' });

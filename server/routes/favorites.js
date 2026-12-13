@@ -1,8 +1,8 @@
 /* ==========================================================
-   routes/favorites.js — список «Обрані»
-   GET    /api/favorites          — мої обрані тварини
-   POST   /api/favorites/:petId   — додати до обраних
-   DELETE /api/favorites/:petId   — прибрати з обраних
+   routes/favorites.js - список «Обрані»
+   GET    /api/favorites          - мої обрані тварини
+   POST   /api/favorites/:petId   - додати до обраних
+   DELETE /api/favorites/:petId   - прибрати з обраних
    ========================================================== */
 'use strict';
 

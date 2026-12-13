@@ -1,10 +1,10 @@
 /* ==========================================================
-   Домівка — api.js: робота сайту з сервером (REST API)
+   Домівка - api.js: робота сайту з сервером (REST API)
    Каталог із фільтрами, пошуком і сортуванням, картка тварини з галереєю,
    «Обрані», «Поділитися», вхід і реєстрація, відправка форм на сервер,
    потреби притулків, FAQ, історії та тексти сторінок із бази даних.
    Якщо сторінку відкрито без сервера, файл нічого не змінює:
-   сайт працює як статичний (ЛР2–ЛР4).
+   сайт працює як статичний (ЛР2-ЛР4).
    ========================================================== */
 'use strict';
 
@@ -41,12 +41,12 @@ function el(tag, props = {}, ...children) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (location.protocol === 'file:') return; // без сервера — статичний сайт
+  if (location.protocol === 'file:') return; // без сервера - статичний сайт
 
   try {
     currentUser = (await api('/api/auth/me')).user;
   } catch {
-    return; // сервер не відповідає — лишаємо статичний вміст
+    return; // сервер не відповідає - лишаємо статичний вміст
   }
   window.sendForm = sendForm; // тепер main.js надсилатиме форми на сервер
 
@@ -130,7 +130,7 @@ async function initCatalog() {
     if (count) count.textContent = data.pets.length ? `Знайдено тварин: ${data.pets.length}` : 'За цими умовами тварин не знайдено. Змініть фільтри.';
     if (typeof highlightUrgent === 'function') highlightUrgent(); // стиль «терміново» з main.js
 
-    // список міст для фільтра — з бази
+    // список міст для фільтра - з бази
     const citySelect = document.getElementById('f-city');
     if (citySelect && citySelect.options.length === 1) {
       data.cities.forEach((c) => citySelect.append(el('option', { value: c }, c)));
@@ -165,7 +165,7 @@ async function initPetPage() {
     return;
   }
 
-  document.title = `${pet.name}, ${pet.kind_label.toLowerCase()}, ${pet.age_label} — Домівка`;
+  document.title = `${pet.name}, ${pet.kind_label.toLowerCase()}, ${pet.age_label} - Домівка`;
   document.getElementById('pet-crumb').textContent = pet.name;
   document.getElementById('pet-title').textContent = pet.name;
   document.getElementById('pet-eyebrow').textContent = `${pet.kind_label} · ${pet.city} · притулок «${pet.shelter_name}»`;
@@ -196,7 +196,7 @@ async function initPetPage() {
   document.getElementById('pet-facts').replaceChildren(...rows.filter((r) => r[1])
     .map(([k, v]) => el('tr', {}, el('th', { scope: 'row' }, k), el('td', {}, v))));
 
-  // історія: перший абзац видно, решта — під кнопкою «Показати більше»
+  // історія: перший абзац видно, решта - під кнопкою «Показати більше»
   const paragraphs = pet.story.split(/\n\s*\n/).filter(Boolean);
   document.getElementById('pet-story-title').textContent = `Історія ${pet.name}`;
   document.getElementById('pet-story').textContent = paragraphs[0] || pet.lead;
@@ -225,7 +225,7 @@ async function initPetPage() {
 function initShare(pet) {
   const box = document.getElementById('share');
   const url = location.href;
-  const text = `${pet.name} шукає дім — Домівка`;
+  const text = `${pet.name} шукає дім - Домівка`;
   document.getElementById('share-tg').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
   document.getElementById('share-viber').href = `viber://forward?text=${encodeURIComponent(`${text} ${url}`)}`;
   document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;

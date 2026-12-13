@@ -1,6 +1,6 @@
 /* ==========================================================
-   Домівка — main.js (ЛР4: DOM, події, форми, LocalStorage)
-   Робота з сервером (вхід, каталог, кабінет) — у файлах api.js і account.js
+   Домівка - main.js (ЛР4: DOM, події, форми, LocalStorage)
+   Робота з сервером (вхід, каталог, кабінет) - у файлах api.js і account.js
    Підключається на всіх сторінках: <script src="./js/main.js"></script>
    ========================================================== */
 'use strict';
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   showCurrentDate();   // 2.2 поточна дата у футері
   initShowMore();      // 2.2 кнопка «Показати більше»
   initNavHover();      // 3.2 підсвітка меню при наведенні
-  initFontSizeKeys();  // 3.2 розмір шрифту стрілками ↑ / ↓
+  initFontSizeKeys();  // 3.2 розмір шрифту стрілками вгору / вниз
   initForms();         // 4. обробка submit і валідація форм
 });
 
@@ -64,7 +64,7 @@ function appendNote() {
 
   const note = document.createElement('p');
   note.className = 'visit-note container';
-  note.textContent = 'Порада: стрілки ↑ і ↓ на клавіатурі змінюють розмір шрифту на сторінці.';
+  note.textContent = 'Порада: стрілки вгору і вниз на клавіатурі змінюють розмір шрифту на сторінці.';
   main.append(note);
 }
 
@@ -99,7 +99,7 @@ function initNavHover() {
   });
 }
 
-/* ---------- 3.2 Розмір шрифту стрілками ↑ / ↓ ---------- */
+/* ---------- 3.2 Розмір шрифту стрілками вгору / вниз ---------- */
 function initFontSizeKeys() {
   let fontSize = 16;
 
@@ -148,7 +148,7 @@ const RULES = {
 
 function initForms() {
   document.querySelectorAll('form[data-validate]').forEach((form) => {
-    form.noValidate = true; // вимикаємо стандартні підказки браузера — перевіряє JS
+    form.noValidate = true; // вимикаємо стандартні підказки браузера - перевіряє JS
 
     form.addEventListener('submit', (event) => {
       event.preventDefault(); // 4.1 забороняємо стандартну відправку
@@ -197,7 +197,7 @@ function validateField(control) {
     message = rule.message;
   }
 
-  // при помилці — червона рамка та текст під полем
+  // при помилці - червона рамка та текст під полем
   field.classList.toggle('field--error', message !== '');
   if (error) error.textContent = message;
   return message === '';

@@ -1,7 +1,7 @@
 /* ==========================================================
-   Домівка — сервер
+   Домівка - сервер
    Node.js + Express: роздає сторінки сайту, REST API, сесії користувачів.
-   Запуск: npm install → npm start → http://localhost:3000
+   Запуск: npm install, потім npm start, далі http://localhost:3000
    ========================================================== */
 'use strict';
 
@@ -31,7 +31,7 @@ app.use(session({
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 }, // 7 днів
 }));
-app.use(auth.loadUser); // req.user — поточний користувач або null
+app.use(auth.loadUser); // req.user - поточний користувач або null
 
 /* ---------- REST API ---------- */
 app.use('/api/auth', auth.router);

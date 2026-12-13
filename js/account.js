@@ -1,5 +1,5 @@
 /* ==========================================================
-   Домівка — account.js: особистий кабінет
+   Домівка - account.js: особистий кабінет
    Користувач: профіль, мої анкети, обрані, моя історія «Знайшли дім».
    Куратор: тварини притулку, анкети на них, потреби притулку.
    Адміністратор: модерація, тварини, анкети та звернення, користувачі,
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function open(id) {
     const tab = tabs.find((t) => t[0] === id) || tabs[0];
     nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab[0])));
-    panel.replaceChildren(el('p', {}, 'Завантаження…'));
+    panel.replaceChildren(el('p', {}, 'Завантаження...'));
     try {
       panel.replaceChildren(...[].concat(await tab[2]()));
     } catch (error) {
@@ -155,7 +155,7 @@ async function renderMyApps() {
   const { applications } = await api('/api/applications/my');
   return [title('Мої анкети'), table(['Дата', 'Анкета', 'Тварина', 'Статус'], applications.map((a) => [
     date(a.created_at), a.type_label,
-    a.pet_slug ? el('a', { href: `pet.html?id=${a.pet_slug}` }, a.pet_name) : '—',
+    a.pet_slug ? el('a', { href: `pet.html?id=${a.pet_slug}` }, a.pet_name) : '-',
     el('span', { className: `status status--${a.status}` }, a.status_label),
   ]))];
 }
@@ -201,7 +201,7 @@ async function renderPets() {
         reloadTab();
       })),
   ]);
-  return [title(me.role === 'admin' ? 'Усі тварини' : `Тварини притулку «${me.shelter_name || '—'}»`), add, box,
+  return [title(me.role === 'admin' ? 'Усі тварини' : `Тварини притулку «${me.shelter_name || '-'}»`), add, box,
     table(['Фото', 'Кличка', me.role === 'admin' ? 'Притулок' : 'Дані', 'Статус', 'Модерація', ''], rows)];
 }
 
@@ -216,7 +216,7 @@ function petForm(pet) {
   const files = el('input', { className: 'field__control', type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true });
   files.addEventListener('change', async () => {
     for (const file of files.files) {
-      // фото надсилаємо в JSON як data:image/...;base64 — сервер зберігає файл у images/uploads
+      // фото надсилаємо в JSON як data:image/...;base64 - сервер зберігає файл у images/uploads
       images.push(await new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
@@ -266,7 +266,7 @@ async function renderApps() {
     const extra = Object.entries(a.extra).map(([k, v]) => `${k}: ${v}`).join('; ');
     return [
       date(a.created_at),
-      a.type_label + (a.pet_name ? ` — ${a.pet_name}` : ''),
+      a.type_label + (a.pet_name ? ` - ${a.pet_name}` : ''),
       el('span', {}, a.name, el('br'), el('a', { href: `mailto:${a.email}` }, a.email), a.phone ? el('br') : null, a.phone || null),
       el('span', {}, a.message, extra ? el('small', { className: 'account__extra' }, extra) : null),
       statusSelect(APP_STATUS, a.status, (status) => api(`/api/applications/${a.id}`, { method: 'PATCH', body: { status } })),
